@@ -2,6 +2,7 @@ package org.oop.commands;
 
 import org.oop.api.IArticleService;
 import org.oop.api.ICommand;
+import org.oop.api.ICommentService;
 import org.oop.commands.menu.BaseCommand;
 import org.oop.commands.menu.MainMenu;
 import org.oop.di.Injector;
@@ -11,9 +12,11 @@ import java.util.List;
 
 public class ArticleSearchCommand extends BaseCommand {
     private final IArticleService articleService;
+    private final ICommentService commentService;
 
     public ArticleSearchCommand() {
         this.articleService = Injector.getInstance().getService(IArticleService.class);
+        this.commentService = Injector.getInstance().getService(ICommentService.class);
     }
 
     @Override
@@ -26,7 +29,7 @@ public class ArticleSearchCommand extends BaseCommand {
             ioService.printLine("Статьи с указанным названием не найдены.");
         } else {
             ioService.printLine("Найденные статьи:");
-            ioService.printArticles(articles, Injector.getInstance().getService(IArticleService.class));
+            ioService.printArticles(articles, articleService, commentService);
         }
 
         return new MainMenu();

@@ -23,7 +23,7 @@ public class RegisterCommand extends BaseCommand {
         String email = ioService.prompt("Введите email адрес:");
 
         try {
-            boolean isRegistered = userService.register(username, password, email, Role.ADMIN);
+            boolean isRegistered = userService.register(username, password, email, Role.USER);
 
             if (isRegistered) {
                 ioService.printLine("Регистрация прошла успешно. Теперь вы можете войти в систему.");

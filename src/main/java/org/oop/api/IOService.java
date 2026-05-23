@@ -11,7 +11,7 @@ public interface IOService {
     void close();
     void printUserTableHeader();
 
-    void printArticles(List<Article> articles,  IArticleService articleService);
+    long printArticles(List<Article> articles,  IArticleService articleService, ICommentService commentService);
 
     void printMenu(String title, Map<Integer, String> items);
     void printPromt(String promptMessage);
